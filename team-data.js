@@ -1,18 +1,18 @@
 window.LYKOS_TEAM_STATS = {
-  "generatedAt": "2026-11-30T12:16:09.766Z",
+  "generatedAt": "2026-12-01T21:56:37.578Z",
   "periods": {
     "current": {
-      "matchesPlayed": 14,
-      "wins": 9,
+      "matchesPlayed": 15,
+      "wins": 10,
       "draws": 0,
       "losses": 5,
-      "goalsFor": 259,
-      "goalsAgainst": 111,
-      "goalsForPerMatch": 18.5,
-      "goalsAgainstPerMatch": 7.93,
-      "winRate": 64.3,
-      "goalDifference": 148,
-      "averageGoalDifference": 10.57,
+      "goalsFor": 265,
+      "goalsAgainst": 113,
+      "goalsForPerMatch": 17.67,
+      "goalsAgainstPerMatch": 7.53,
+      "winRate": 66.7,
+      "goalDifference": 152,
+      "averageGoalDifference": 10.13,
       "recentFormScore": 60,
       "scoreDistribution": [
         {
@@ -132,8 +132,17 @@ window.LYKOS_TEAM_STATS = {
         },
         {
           "difference": 4,
-          "matches": 0,
-          "fixtures": []
+          "matches": 1,
+          "fixtures": [
+            {
+              "eventId": "match-2026-11-30-pelissanne-fsgt",
+              "date": "2026-11-30",
+              "opponent": "Pélissanne FSGT",
+              "scoreFor": 6,
+              "scoreAgainst": 2,
+              "difference": 4
+            }
+          ]
         },
         {
           "difference": 5,
@@ -340,23 +349,23 @@ window.LYKOS_TEAM_STATS = {
         "victory",
         "victory",
         "victory",
-        "defeat",
-        "defeat",
-        "defeat",
-        "defeat",
         "victory",
+        "defeat",
+        "defeat",
+        "defeat",
+        "defeat",
         "victory"
       ],
       "streaks": {
         "wins": {
-          "count": 4,
-          "startAt": "2026-09-16",
-          "endAt": "2026-10-12"
+          "count": 5,
+          "startAt": "2026-11-09",
+          "endAt": "2026-11-30"
         },
         "unbeaten": {
-          "count": 4,
-          "startAt": "2026-09-16",
-          "endAt": "2026-10-12"
+          "count": 5,
+          "startAt": "2026-11-09",
+          "endAt": "2026-11-30"
         },
         "losses": {
           "count": 4,
@@ -370,11 +379,11 @@ window.LYKOS_TEAM_STATS = {
         }
       },
       "form": {
-        "value": 57.5,
+        "value": 58.6,
         "label": "POSITIVE",
         "matchCount": 10,
-        "eventRatingCoverage": 90,
-        "gradeCoverage": 50
+        "eventRatingCoverage": 80,
+        "gradeCoverage": 40
       }
     },
     "previous": {
@@ -1044,17 +1053,17 @@ window.LYKOS_TEAM_STATS = {
       }
     },
     "alltime": {
-      "matchesPlayed": 168,
-      "wins": 81,
+      "matchesPlayed": 169,
+      "wins": 82,
       "draws": 7,
       "losses": 80,
-      "goalsFor": 1988,
-      "goalsAgainst": 1690,
-      "goalsForPerMatch": 11.83,
-      "goalsAgainstPerMatch": 10.06,
-      "winRate": 48.2,
-      "goalDifference": 298,
-      "averageGoalDifference": 1.77,
+      "goalsFor": 1994,
+      "goalsAgainst": 1692,
+      "goalsForPerMatch": 11.8,
+      "goalsAgainstPerMatch": 10.01,
+      "winRate": 48.5,
+      "goalDifference": 302,
+      "averageGoalDifference": 1.79,
       "recentFormScore": 60,
       "scoreDistribution": [
         {
@@ -2047,8 +2056,16 @@ window.LYKOS_TEAM_STATS = {
         },
         {
           "difference": 4,
-          "matches": 9,
+          "matches": 10,
           "fixtures": [
+            {
+              "eventId": "match-2026-11-30-pelissanne-fsgt",
+              "date": "2026-11-30",
+              "opponent": "Pélissanne FSGT",
+              "scoreFor": 6,
+              "scoreAgainst": 2,
+              "difference": 4
+            },
             {
               "eventId": "match-2026-03-31-les-tenebres",
               "date": "2026-03-31",
@@ -2689,11 +2706,11 @@ window.LYKOS_TEAM_STATS = {
         "victory",
         "victory",
         "victory",
-        "defeat",
-        "defeat",
-        "defeat",
-        "defeat",
         "victory",
+        "defeat",
+        "defeat",
+        "defeat",
+        "defeat",
         "victory"
       ],
       "streaks": {
@@ -2719,11 +2736,11 @@ window.LYKOS_TEAM_STATS = {
         }
       },
       "form": {
-        "value": 57.5,
+        "value": 58.6,
         "label": "POSITIVE",
         "matchCount": 10,
-        "eventRatingCoverage": 90,
-        "gradeCoverage": 50
+        "eventRatingCoverage": 80,
+        "gradeCoverage": 40
       }
     }
   },
@@ -2732,7 +2749,7 @@ window.LYKOS_TEAM_STATS = {
       "id": "saison-2026-2027",
       "label": "2026-2027",
       "current": true,
-      "matchCount": 14,
+      "matchCount": 15,
       "series": [
         {
           "eventId": "match-2026-09-02-fc-lancon",
@@ -3111,14 +3128,41 @@ window.LYKOS_TEAM_STATS = {
             "importance": 1,
             "availableWeight": 0.4
           }
+        },
+        {
+          "eventId": "match-2026-11-30-pelissanne-fsgt",
+          "index": 15,
+          "date": "2026-11-30",
+          "opponent": "Pélissanne FSGT",
+          "score": "6–2",
+          "winRate": 66.7,
+          "goalsForPerMatch": 17.67,
+          "goalsAgainstPerMatch": 7.53,
+          "goalDifferencePerMatch": 10.13,
+          "teamForm": 97.5,
+          "formTrace": {
+            "value": 97.5,
+            "playerGradeAverage": null,
+            "playerGradeCount": 0,
+            "eventRatingAverage": null,
+            "eventRatingVoteCount": null,
+            "contextualResult": 97.5,
+            "opponentDifficulty": {
+              "value": 50,
+              "sampleSize": 0,
+              "policy": "no-history-median"
+            },
+            "importance": 1,
+            "availableWeight": 0.4
+          }
         }
       ],
       "form": {
-        "value": 57.5,
+        "value": 58.6,
         "label": "POSITIVE",
         "matchCount": 10,
-        "eventRatingCoverage": 90,
-        "gradeCoverage": 50
+        "eventRatingCoverage": 80,
+        "gradeCoverage": 40
       }
     },
     {

@@ -70,14 +70,17 @@ test("la V1 permet de confier une mission et incarne chaque réponse", async () 
   assert.match(style,/\.company-suggestion/);
 });
 
-test("la page charge l’accueil humain après les protections existantes", async () => {
+test("la page charge l’accueil humain sans code bloquant à l’entrée", async () => {
   const page = await readFile(new URL("estaff/index.html",root),"utf8");
   const report = await readFile(new URL("estaff/assets/esupport-report.js",root),"utf8");
   const script = await readFile(new URL("estaff/assets/team-home.js",root),"utf8");
   const style = await readFile(new URL("estaff/assets/team-home.css",root),"utf8");
 
   assert.match(page,/team-home\.css\?v=20261027-action-center-v1/);
-  assert.match(page,/team-home\.js\?v=20261027-useful-activity-v1/);
+  assert.match(page,/team-home\.js\?v=20261205-open-entry-v1/);
+  assert.match(page,/data-mode="on-demand"/);
+  assert.match(script,/authenticated=true/);
+  assert.match(script,/requestAccess/);
   assert.match(script,/logo-lykos-intro-integral-2026\.png/);
   assert.doesNotMatch(script,/logo-lykos-intro-carre-2026\.png/);
   assert.doesNotMatch(page,/personal-access\.js/);

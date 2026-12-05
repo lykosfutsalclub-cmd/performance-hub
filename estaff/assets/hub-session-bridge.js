@@ -4,7 +4,6 @@
   const nativeFetch = window.fetch.bind(window);
   let hubSession = window.LYKOS_HUB_ACCESS?.getSession?.() || null;
   let submitted = false;
-  document.documentElement.classList.add("lykos-estaff-bridging");
 
   window.fetch = (input, init = {}) => {
     const url = typeof input === "string" ? input : input?.url || "";

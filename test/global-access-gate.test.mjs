@@ -3,19 +3,31 @@ import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 
 const root = new URL("../", import.meta.url);
-const [home, estaff, gate, gateStyles, bridge] = await Promise.all([
+const [home, fiveManager, estaff, gate, gateStyles, bridge, teamHome] = await Promise.all([
   readFile(new URL("index.html", root), "utf8"),
+  readFile(new URL("five-manager/index.html", root), "utf8"),
   readFile(new URL("estaff/index.html", root), "utf8"),
   readFile(new URL("access-gate.js", root), "utf8"),
   readFile(new URL("access-gate.css", root), "utf8"),
   readFile(new URL("estaff/assets/hub-session-bridge.js", root), "utf8"),
+  readFile(new URL("estaff/assets/team-home.js", root), "utf8"),
 ]);
 
-test("le même contrôle d’accès précède le Performance Hub et le eStaff", () => {
-  assert.match(home, /access-gate\.js\?v=20260924-global-access-v8/);
-  assert.match(estaff, /\.\.\/access-gate\.js\?v=20260924-global-access-v8/);
+test("le Performance Hub et Five Manager s’ouvrent sans code", () => {
+  assert.doesNotMatch(home, /access-gate\.(?:js|css)/);
+  assert.doesNotMatch(fiveManager, /access-gate\.(?:js|css)/);
+});
+
+test("le eStaff réserve le code aux actions sensibles", () => {
+  assert.match(estaff, /data-mode="on-demand"/);
   assert.ok(estaff.indexOf("access-gate.js") < estaff.indexOf("estaff.js"));
   assert.ok(estaff.indexOf("hub-session-bridge.js") < estaff.indexOf("estaff.js"));
+  assert.match(estaff, /hub-session-bridge\.js\?v=20261205-on-demand-access-v1/);
+  assert.match(gate, /requestAccess/);
+  assert.match(gate, /access_cancelled/);
+  assert.match(gate, /ON_DEMAND\) document\.documentElement\.classList\.add\("lykos-access-granted"\)/);
+  assert.match(teamHome, /authenticated=true/);
+  assert.match(teamHome, /requestAccess/);
 });
 
 test("le code n’est ni enregistré ni publié dans les fichiers", () => {

@@ -3,12 +3,14 @@
   const API = "https://lykos-estaff-service.lykosfutsalclub.workers.dev/api/estaff";
   const ASSET_ROOT = new URL(".", document.currentScript?.src || location.href);
   const BRAND_LOGO = new URL("logo-lykos-intro-integral-2026.png", ASSET_ROOT).href;
+  const ON_DEMAND = document.currentScript?.dataset.mode === "on-demand";
   const STORAGE_KEY = "lykos_performance_hub_tab_session_v2";
   const LEGACY_STORAGE_KEY = "lykos_performance_hub_session_v1";
   let session = null;
   let code = "";
   let busy = false;
   let gate = null;
+  let accessWaiters = [];
 
   function readStoredSession() {
     try {
@@ -31,6 +33,15 @@
     gate?.remove();
     gate = null;
     emitSession(value);
+    accessWaiters.splice(0).forEach(({resolve}) => resolve(value));
+  }
+
+  function closeGate() {
+    document.documentElement.classList.remove("lykos-access-locked");
+    gate?.remove();
+    gate = null;
+    code = "";
+    accessWaiters.splice(0).forEach(({reject}) => reject(new Error("access_cancelled")));
   }
 
   function logout() {
@@ -42,6 +53,11 @@
   window.LYKOS_HUB_ACCESS = {
     getSession: () => session,
     logout,
+    requestAccess: () => {
+      if (session?.token) return Promise.resolve(session);
+      if (!gate) mount(false);
+      return new Promise((resolve, reject) => accessWaiters.push({resolve, reject}));
+    },
   };
 
   async function validate(value) {
@@ -123,10 +139,11 @@
     gate.innerHTML = `<div class="lykos-access-card">
       <h1 id="lykos-access-title" class="lykos-access-sr-only">Accès au Performance Hub</h1>
       <div class="lykos-access-brand"><img src="${BRAND_LOGO}" alt="Logo Lykos Futsal Club"><strong>PERFORMANCE HUB</strong></div>
-      <p class="lykos-access-intro">Composez le code du club pour ouvrir le Performance Hub et l’ensemble de ses espaces.</p>
+      <p class="lykos-access-intro">${ON_DEMAND ? "Cette action est réservée à la direction. Composez le code du club pour continuer." : "Composez le code du club pour ouvrir le Performance Hub et l’ensemble de ses espaces."}</p>
       <div class="lykos-access-dots" aria-label="Code à quatre chiffres"><span></span><span></span><span></span><span></span></div>
       <div class="lykos-access-keypad" aria-label="Clavier numérique"></div>
-      <button class="lykos-access-submit" type="button" disabled>Ouvrir le Performance Hub</button>
+      <button class="lykos-access-submit" type="button" disabled>${ON_DEMAND ? "Continuer" : "Ouvrir le Performance Hub"}</button>
+      ${ON_DEMAND ? '<button class="lykos-access-cancel" type="button">Annuler</button>' : ""}
       <p class="lykos-access-message" role="status">${waiting ? "Vérification de votre accès…" : ""}</p>
     </div>`;
     const keypad = gate.querySelector(".lykos-access-keypad");
@@ -139,6 +156,7 @@
       keypad.append(button);
     });
     gate.querySelector(".lykos-access-submit").addEventListener("click", () => void submit());
+    gate.querySelector(".lykos-access-cancel")?.addEventListener("click", closeGate);
     document.body.append(gate);
     if (!waiting) keypad.querySelector("button")?.focus();
     document.addEventListener("keydown", event => {
@@ -152,14 +170,19 @@
 
   async function start() {
     localStorage.removeItem(LEGACY_STORAGE_KEY);
+    if (ON_DEMAND) document.documentElement.classList.add("lykos-access-granted");
     const stored = readStoredSession();
-    mount(Boolean(stored));
-    if (!stored) return;
+    if (!stored) {
+      if (!ON_DEMAND) mount(false);
+      return;
+    }
+    if (!ON_DEMAND) mount(true);
     try {
       await validate(stored);
       unlock(stored);
     } catch {
       sessionStorage.removeItem(STORAGE_KEY);
+      if (ON_DEMAND) return;
       gate?.classList.remove("lykos-access-waiting");
       showMessage("Votre accès a expiré. Composez à nouveau le code.");
     }

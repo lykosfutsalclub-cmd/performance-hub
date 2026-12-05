@@ -159,6 +159,25 @@ html.lykos-access-granted.lykos-estaff-bridging body::after {
   cursor: pointer;
 }
 
+.lykos-access-cancel {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 8px;
+  border: 0;
+  color: #d7e4f6;
+  background: transparent;
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.lykos-access-cancel:hover,
+.lykos-access-cancel:focus-visible {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .lykos-access-keypad button:hover,
 .lykos-access-keypad button:focus-visible {
   border-color: var(--access-yellow);

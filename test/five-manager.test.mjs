@@ -22,12 +22,11 @@ test("Five Manager est une expérience spéciale distincte de la navigation prin
   assert.match(home, /\.lykos-manager-launch \{[^}]*border:0;[^}]*background:transparent;[^}]*box-shadow:none;/);
 });
 
-test("les huit espaces demandés sont présents et l’accès commun les protège", () => {
+test("les huit espaces demandés sont présents et s’ouvrent sans code", () => {
   for (const route of ["home", "squad", "lineup", "match", "report", "availability", "history", "staff"]) {
     assert.match(manager, new RegExp(`data-route="${route}"`));
   }
-  assert.match(manager, /\.\.\/access-gate\.js\?v=20260924-global-access-v8/);
-  assert.ok(manager.indexOf("access-gate.js") < manager.indexOf("five-manager.js"));
+  assert.doesNotMatch(manager, /access-gate\.(?:js|css)/);
 });
 
 test("Five Manager réutilise les sources officielles et les profils existants", () => {

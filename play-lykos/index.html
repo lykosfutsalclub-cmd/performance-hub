@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#061d48">
+  <title>Play Lykos · Quiz de la meute</title>
+  <link rel="icon" href="../lykos-app-icon.jpg">
+  <link rel="stylesheet" href="play-lykos.css?v=20261205-logo-integral-v2">
+</head>
+<body>
+  <header class="play-topbar">
+    <a class="play-back" href="../" aria-label="Retour au Performance Hub">‹ <span>Performance Hub</span></a>
+    <div class="play-brand"><span class="play-brand-logo" style="overflow:visible;background:transparent;border-radius:0"><img src="logo-play-lykos.png" alt="Play Lykos" style="width:100%;height:100%;object-fit:contain;transform:none"></span></div>
+    <div class="play-best"><span>Record</span><strong id="best-score">0</strong></div>
+  </header>
+
+  <main class="play-shell">
+    <section id="setup-screen" class="play-screen is-active" aria-labelledby="play-title">
+      <div class="play-hero">
+        <p class="play-kicker">LE QUIZ OFFICIEL DE LA MEUTE</p>
+        <h1 id="play-title">Connais-tu vraiment le Lykos&nbsp;?</h1>
+        <p>Toutes les saisons, les joueurs, les matchs et les records du Performance Hub. Choisis ton niveau et défends ton rang.</p>
+        <div class="play-live"><span></span> Toutes les archives du PH alimentent le quiz</div>
+      </div>
+      <div class="play-levels" role="group" aria-label="Choisir une difficulté">
+        <button class="play-level" data-level="louveteau"><span class="level-icon">🐾</span><span><strong>Louveteau</strong><small>8 questions · pour entrer dans la meute</small></span></button>
+        <button class="play-level" data-level="meute"><span class="level-icon">🐺</span><span><strong>Meute</strong><small>10 questions · culture et statistiques</small></span></button>
+        <button class="play-level" data-level="alpha"><span class="level-icon">⚡</span><span><strong>Alpha</strong><small>12 questions · détails et records</small></span></button>
+        <button class="play-level" data-level="legende"><span class="level-icon">🏆</span><span><strong>Légende</strong><small>15 questions · aucune pitié</small></span></button>
+        <button class="play-level play-level-mix" data-level="mixte"><span class="level-icon">🎲</span><span><strong>Défi mixte</strong><small>12 questions tirées de tous les niveaux</small></span></button>
+        <h2 class="play-mode-heading">Autres modes de jeu</h2>
+        <button class="play-level play-level-hardcore" data-level="hardcore"><span class="level-icon">💀</span><span><strong>Hardcore</strong><small>10 questions · uniquement les plus difficiles</small></span></button>
+        <button class="play-level" data-level="all20"><span class="level-icon">⏱️</span><span><strong>Tous niveaux · 20</strong><small>20 questions dans toute la culture Lykos</small></span></button>
+        <button class="play-level" data-level="all50"><span class="level-icon">🔥</span><span><strong>Tous niveaux · 50</strong><small>Le grand marathon de 50 questions</small></span></button>
+        <button class="play-level play-level-records" data-level="records20"><span class="level-icon">📚</span><span><strong>Records annuels & saisons</strong><small>20 questions consacrées aux bilans saisonniers</small></span></button>
+      </div>
+      <p class="play-count" id="question-count"></p>
+    </section>
+
+    <section id="quiz-screen" class="play-screen" aria-labelledby="question-title">
+      <div class="quiz-status">
+        <button class="quiz-quit" type="button">Quitter</button>
+        <div class="quiz-progress-wrap"><span id="progress-label">Question 1 sur 10</span><div class="quiz-progress"><i id="progress-bar"></i></div></div>
+        <div class="quiz-score"><span>Score</span><strong id="current-score">0</strong></div>
+      </div>
+      <article class="question-card">
+        <div class="question-meta"><span id="difficulty-badge"></span><span id="category-badge"></span><span id="streak-badge">Série ×0</span></div>
+        <h2 id="question-title"></h2>
+        <div id="answers" class="answer-grid" role="group" aria-label="Réponses proposées"></div>
+        <div id="feedback" class="quiz-feedback" aria-live="polite" hidden>
+          <strong id="feedback-title"></strong>
+          <p id="feedback-text"></p>
+          <small id="feedback-source"></small>
+          <button id="next-question" type="button">Question suivante</button>
+        </div>
+      </article>
+    </section>
+
+    <section id="result-screen" class="play-screen" aria-labelledby="result-title">
+      <div class="result-card">
+        <div id="result-emblem" class="result-emblem">🐺</div>
+        <p class="play-kicker">FIN DU DÉFI</p>
+        <h2 id="result-title">Membre de la meute</h2>
+        <div class="result-score"><strong id="final-score">0</strong><span>points</span></div>
+        <p id="result-copy"></p>
+        <div class="result-stats"><div><strong id="correct-count">0/0</strong><span>bonnes réponses</span></div><div><strong id="best-streak">0</strong><span>meilleure série</span></div><div><strong id="accuracy">0 %</strong><span>précision</span></div></div>
+        <div class="result-actions"><button id="replay" type="button">Rejouer ce niveau</button><button id="change-level" class="secondary" type="button">Changer de niveau</button></div>
+      </div>
+    </section>
+  </main>
+  <div id="confetti" aria-hidden="true"></div>
+  <script src="../team-data.js"></script>
+  <script src="../pantheon-data.js"></script>
+  <script src="play-lykos.js?v=20261205-archives-v2"></script>
+</body>
+</html>

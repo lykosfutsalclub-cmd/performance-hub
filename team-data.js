@@ -1,5 +1,5 @@
 window.LYKOS_TEAM_STATS = {
-  "generatedAt": "2026-12-06T09:28:15.580Z",
+  "generatedAt": "2026-12-07T22:45:35.494Z",
   "periods": {
     "current": {
       "matchesPlayed": 16,
@@ -388,11 +388,11 @@ window.LYKOS_TEAM_STATS = {
         }
       },
       "form": {
-        "value": 51.7,
+        "value": 51.2,
         "label": "MOYENNE",
         "matchCount": 10,
-        "eventRatingCoverage": 70,
-        "gradeCoverage": 30
+        "eventRatingCoverage": 100,
+        "gradeCoverage": 60
       }
     },
     "previous": {
@@ -2753,11 +2753,11 @@ window.LYKOS_TEAM_STATS = {
         }
       },
       "form": {
-        "value": 51.7,
+        "value": 51.2,
         "label": "MOYENNE",
         "matchCount": 10,
-        "eventRatingCoverage": 70,
-        "gradeCoverage": 30
+        "eventRatingCoverage": 100,
+        "gradeCoverage": 60
       }
     }
   },
@@ -3129,13 +3129,13 @@ window.LYKOS_TEAM_STATS = {
           "goalsForPerMatch": 18.5,
           "goalsAgainstPerMatch": 7.93,
           "goalDifferencePerMatch": 10.57,
-          "teamForm": 97.5,
+          "teamForm": 84.3,
           "formTrace": {
-            "value": 97.5,
-            "playerGradeAverage": null,
-            "playerGradeCount": 0,
-            "eventRatingAverage": null,
-            "eventRatingVoteCount": null,
+            "value": 84.3,
+            "playerGradeAverage": 7.29,
+            "playerGradeCount": 7,
+            "eventRatingAverage": 5,
+            "eventRatingVoteCount": 1,
             "contextualResult": 97.5,
             "opponentDifficulty": {
               "value": 50,
@@ -3143,7 +3143,7 @@ window.LYKOS_TEAM_STATS = {
               "policy": "no-history-median"
             },
             "importance": 1,
-            "availableWeight": 0.4
+            "availableWeight": 1
           }
         },
         {
@@ -3156,13 +3156,13 @@ window.LYKOS_TEAM_STATS = {
           "goalsForPerMatch": 17.67,
           "goalsAgainstPerMatch": 7.53,
           "goalDifferencePerMatch": 10.13,
-          "teamForm": 97.5,
+          "teamForm": 83.5,
           "formTrace": {
-            "value": 97.5,
-            "playerGradeAverage": null,
-            "playerGradeCount": 0,
-            "eventRatingAverage": null,
-            "eventRatingVoteCount": null,
+            "value": 83.5,
+            "playerGradeAverage": 7.11,
+            "playerGradeCount": 9,
+            "eventRatingAverage": 5,
+            "eventRatingVoteCount": 1,
             "contextualResult": 97.5,
             "opponentDifficulty": {
               "value": 50,
@@ -3170,7 +3170,7 @@ window.LYKOS_TEAM_STATS = {
               "policy": "no-history-median"
             },
             "importance": 1,
-            "availableWeight": 0.4
+            "availableWeight": 1
           }
         },
         {
@@ -3183,13 +3183,13 @@ window.LYKOS_TEAM_STATS = {
           "goalsForPerMatch": 17.44,
           "goalsAgainstPerMatch": 8,
           "goalDifferencePerMatch": 9.44,
-          "teamForm": 10,
+          "teamForm": 31.5,
           "formTrace": {
-            "value": 10,
-            "playerGradeAverage": null,
-            "playerGradeCount": 0,
-            "eventRatingAverage": null,
-            "eventRatingVoteCount": null,
+            "value": 31.5,
+            "playerGradeAverage": 5,
+            "playerGradeCount": 5,
+            "eventRatingAverage": 2,
+            "eventRatingVoteCount": 1,
             "contextualResult": 10,
             "opponentDifficulty": {
               "value": 50,
@@ -3197,16 +3197,16 @@ window.LYKOS_TEAM_STATS = {
               "policy": "no-history-median"
             },
             "importance": 1,
-            "availableWeight": 0.4
+            "availableWeight": 1
           }
         }
       ],
       "form": {
-        "value": 51.7,
+        "value": 51.2,
         "label": "MOYENNE",
         "matchCount": 10,
-        "eventRatingCoverage": 70,
-        "gradeCoverage": 30
+        "eventRatingCoverage": 100,
+        "gradeCoverage": 60
       }
     },
     {

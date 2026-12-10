@@ -1,19 +1,19 @@
 window.LYKOS_TEAM_STATS = {
-  "generatedAt": "2026-12-08T20:51:15.626Z",
+  "generatedAt": "2026-12-10T10:48:05.734Z",
   "periods": {
     "current": {
-      "matchesPlayed": 16,
-      "wins": 10,
+      "matchesPlayed": 17,
+      "wins": 11,
       "draws": 0,
       "losses": 6,
-      "goalsFor": 279,
-      "goalsAgainst": 128,
-      "goalsForPerMatch": 17.44,
-      "goalsAgainstPerMatch": 8,
-      "winRate": 62.5,
-      "goalDifference": 151,
-      "averageGoalDifference": 9.44,
-      "recentFormScore": 50,
+      "goalsFor": 292,
+      "goalsAgainst": 140,
+      "goalsForPerMatch": 17.18,
+      "goalsAgainstPerMatch": 8.24,
+      "winRate": 64.7,
+      "goalDifference": 152,
+      "averageGoalDifference": 8.94,
+      "recentFormScore": 60,
       "scoreDistribution": [
         {
           "difference": -5,
@@ -100,8 +100,16 @@ window.LYKOS_TEAM_STATS = {
         },
         {
           "difference": 1,
-          "matches": 1,
+          "matches": 2,
           "fixtures": [
+            {
+              "eventId": "match-2026-12-09-nans-team",
+              "date": "2026-12-09",
+              "opponent": "Nans Team",
+              "scoreFor": 13,
+              "scoreAgainst": 12,
+              "difference": 1
+            },
             {
               "eventId": "match-2026-10-07-mannschaft",
               "date": "2026-10-07",
@@ -354,13 +362,13 @@ window.LYKOS_TEAM_STATS = {
         }
       ],
       "recentResults": [
-        "defeat",
-        "victory",
-        "victory",
-        "victory",
-        "victory",
         "victory",
         "defeat",
+        "victory",
+        "victory",
+        "victory",
+        "victory",
+        "victory",
         "defeat",
         "defeat",
         "defeat"
@@ -388,8 +396,8 @@ window.LYKOS_TEAM_STATS = {
         }
       },
       "form": {
-        "value": 51.2,
-        "label": "MOYENNE",
+        "value": 56.5,
+        "label": "POSITIVE",
         "matchCount": 10,
         "eventRatingCoverage": 100,
         "gradeCoverage": 60
@@ -1062,18 +1070,18 @@ window.LYKOS_TEAM_STATS = {
       }
     },
     "alltime": {
-      "matchesPlayed": 170,
-      "wins": 82,
+      "matchesPlayed": 171,
+      "wins": 83,
       "draws": 7,
       "losses": 81,
-      "goalsFor": 2008,
-      "goalsAgainst": 1707,
-      "goalsForPerMatch": 11.81,
-      "goalsAgainstPerMatch": 10.04,
-      "winRate": 48.2,
-      "goalDifference": 301,
+      "goalsFor": 2021,
+      "goalsAgainst": 1719,
+      "goalsForPerMatch": 11.82,
+      "goalsAgainstPerMatch": 10.05,
+      "winRate": 48.5,
+      "goalDifference": 302,
       "averageGoalDifference": 1.77,
-      "recentFormScore": 50,
+      "recentFormScore": 60,
       "scoreDistribution": [
         {
           "difference": -14,
@@ -1871,8 +1879,16 @@ window.LYKOS_TEAM_STATS = {
         },
         {
           "difference": 1,
-          "matches": 11,
+          "matches": 12,
           "fixtures": [
+            {
+              "eventId": "match-2026-12-09-nans-team",
+              "date": "2026-12-09",
+              "opponent": "Nans Team",
+              "scoreFor": 13,
+              "scoreAgainst": 12,
+              "difference": 1
+            },
             {
               "eventId": "match-2026-10-07-mannschaft",
               "date": "2026-10-07",
@@ -2719,13 +2735,13 @@ window.LYKOS_TEAM_STATS = {
         }
       ],
       "recentResults": [
-        "defeat",
-        "victory",
-        "victory",
-        "victory",
-        "victory",
         "victory",
         "defeat",
+        "victory",
+        "victory",
+        "victory",
+        "victory",
+        "victory",
         "defeat",
         "defeat",
         "defeat"
@@ -2753,8 +2769,8 @@ window.LYKOS_TEAM_STATS = {
         }
       },
       "form": {
-        "value": 51.2,
-        "label": "MOYENNE",
+        "value": 56.5,
+        "label": "POSITIVE",
         "matchCount": 10,
         "eventRatingCoverage": 100,
         "gradeCoverage": 60
@@ -2766,7 +2782,7 @@ window.LYKOS_TEAM_STATS = {
       "id": "saison-2026-2027",
       "label": "2026-2027",
       "current": true,
-      "matchCount": 16,
+      "matchCount": 17,
       "series": [
         {
           "eventId": "match-2026-09-02-fc-lancon",
@@ -3199,11 +3215,38 @@ window.LYKOS_TEAM_STATS = {
             "importance": 1,
             "availableWeight": 1
           }
+        },
+        {
+          "eventId": "match-2026-12-09-nans-team",
+          "index": 17,
+          "date": "2026-12-09",
+          "opponent": "Nans Team",
+          "score": "13–12",
+          "winRate": 64.7,
+          "goalsForPerMatch": 17.18,
+          "goalsAgainstPerMatch": 8.24,
+          "goalDifferencePerMatch": 8.94,
+          "teamForm": 86,
+          "formTrace": {
+            "value": 86,
+            "playerGradeAverage": 8,
+            "playerGradeCount": 4,
+            "eventRatingAverage": 4,
+            "eventRatingVoteCount": 1,
+            "contextualResult": 100,
+            "opponentDifficulty": {
+              "value": 100,
+              "sampleSize": 1,
+              "policy": "previous-head-to-head"
+            },
+            "importance": 1,
+            "availableWeight": 1
+          }
         }
       ],
       "form": {
-        "value": 51.2,
-        "label": "MOYENNE",
+        "value": 56.5,
+        "label": "POSITIVE",
         "matchCount": 10,
         "eventRatingCoverage": 100,
         "gradeCoverage": 60

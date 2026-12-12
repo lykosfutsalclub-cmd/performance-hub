@@ -1,5 +1,5 @@
 window.LYKOS_TEAM_STATS = {
-  "generatedAt": "2026-12-11T22:22:45.730Z",
+  "generatedAt": "2026-12-12T11:58:31.823Z",
   "periods": {
     "current": {
       "matchesPlayed": 17,

@@ -1,5 +1,5 @@
 window.LYKOS_TEAM_STATS = {
-  "generatedAt": "2026-12-16T21:18:02.276Z",
+  "generatedAt": "2026-12-16T22:12:49.591Z",
   "periods": {
     "current": {
       "matchesPlayed": 19,
@@ -414,11 +414,11 @@ window.LYKOS_TEAM_STATS = {
         }
       },
       "form": {
-        "value": 72.8,
+        "value": 72.2,
         "label": "BONNE",
         "matchCount": 10,
-        "eventRatingCoverage": 90,
-        "gradeCoverage": 70
+        "eventRatingCoverage": 100,
+        "gradeCoverage": 80
       }
     },
     "previous": {
@@ -2803,11 +2803,11 @@ window.LYKOS_TEAM_STATS = {
         }
       },
       "form": {
-        "value": 72.8,
+        "value": 72.2,
         "label": "BONNE",
         "matchCount": 10,
-        "eventRatingCoverage": 90,
-        "gradeCoverage": 70
+        "eventRatingCoverage": 100,
+        "gradeCoverage": 80
       }
     }
   },
@@ -3314,13 +3314,13 @@ window.LYKOS_TEAM_STATS = {
           "goalsForPerMatch": 17.16,
           "goalsAgainstPerMatch": 8.42,
           "goalDifferencePerMatch": 8.74,
-          "teamForm": 97.5,
+          "teamForm": 91.8,
           "formTrace": {
-            "value": 97.5,
-            "playerGradeAverage": null,
-            "playerGradeCount": 0,
-            "eventRatingAverage": null,
-            "eventRatingVoteCount": null,
+            "value": 91.8,
+            "playerGradeAverage": 8.4,
+            "playerGradeCount": 5,
+            "eventRatingAverage": 6,
+            "eventRatingVoteCount": 1,
             "contextualResult": 97.5,
             "opponentDifficulty": {
               "value": 50,
@@ -3328,16 +3328,16 @@ window.LYKOS_TEAM_STATS = {
               "policy": "no-history-median"
             },
             "importance": 1,
-            "availableWeight": 0.4
+            "availableWeight": 1
           }
         }
       ],
       "form": {
-        "value": 72.8,
+        "value": 72.2,
         "label": "BONNE",
         "matchCount": 10,
-        "eventRatingCoverage": 90,
-        "gradeCoverage": 70
+        "eventRatingCoverage": 100,
+        "gradeCoverage": 80
       }
     },
     {

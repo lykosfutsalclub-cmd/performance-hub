@@ -1,5 +1,5 @@
 window.LYKOS_TEAM_STATS = {
-  "generatedAt": "2026-12-16T03:10:12.811Z",
+  "generatedAt": "2026-12-16T14:50:43.549Z",
   "periods": {
     "current": {
       "matchesPlayed": 18,
@@ -405,11 +405,11 @@ window.LYKOS_TEAM_STATS = {
         }
       },
       "form": {
-        "value": 64.7,
+        "value": 64.4,
         "label": "POSITIVE",
         "matchCount": 10,
         "eventRatingCoverage": 100,
-        "gradeCoverage": 60
+        "gradeCoverage": 70
       }
     },
     "previous": {
@@ -2786,11 +2786,11 @@ window.LYKOS_TEAM_STATS = {
         }
       },
       "form": {
-        "value": 64.7,
+        "value": 64.4,
         "label": "POSITIVE",
         "matchCount": 10,
         "eventRatingCoverage": 100,
-        "gradeCoverage": 60
+        "gradeCoverage": 70
       }
     }
   },
@@ -3270,11 +3270,11 @@ window.LYKOS_TEAM_STATS = {
           "goalsForPerMatch": 17.39,
           "goalsAgainstPerMatch": 8.5,
           "goalDifferencePerMatch": 8.89,
-          "teamForm": 90.9,
+          "teamForm": 87.5,
           "formTrace": {
-            "value": 90.9,
-            "playerGradeAverage": null,
-            "playerGradeCount": 0,
+            "value": 87.5,
+            "playerGradeAverage": 8.33,
+            "playerGradeCount": 6,
             "eventRatingAverage": 5,
             "eventRatingVoteCount": 1,
             "contextualResult": 93.7,
@@ -3284,16 +3284,16 @@ window.LYKOS_TEAM_STATS = {
               "policy": "previous-head-to-head"
             },
             "importance": 1.25,
-            "availableWeight": 0.55
+            "availableWeight": 1
           }
         }
       ],
       "form": {
-        "value": 64.7,
+        "value": 64.4,
         "label": "POSITIVE",
         "matchCount": 10,
         "eventRatingCoverage": 100,
-        "gradeCoverage": 60
+        "gradeCoverage": 70
       }
     },
     {

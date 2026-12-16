@@ -38,11 +38,13 @@ test("les notifications mobiles ont une interface, un manifeste et un service ac
     await access(new URL(path, root));
   }
   const page = await readFile(new URL("estaff/index.html", root), "utf8");
+  const publicHome = await readFile(new URL("estaff/assets/team-home.js", root), "utf8");
   const client = await readFile(new URL("estaff/assets/notifications.js", root), "utf8");
   const styles = await readFile(new URL("estaff/assets/notifications.css", root), "utf8");
   const serviceWorker = await readFile(new URL("estaff/sw.js", root), "utf8");
   assert.match(page, /manifest\.webmanifest/);
-  assert.match(page, /notifications\.js/);
+  assert.doesNotMatch(page, /notifications\.js/);
+  assert.match(publicHome, /notifications\.js\?v=20260923-company-loop-fix-v1/);
   assert.match(client, /push\/subscription/);
   assert.match(client, /lykos-estaff-service\.lykosfutsalclub\.workers\.dev\/api\/estaff/);
   assert.match(client, /lykos:estaff-cloud-session/);
@@ -54,7 +56,6 @@ test("les notifications mobiles ont une interface, un manifeste et un service ac
   assert.match(styles, /\.lykos-sporteasy-sync \.estaff-notify-button\{width:auto;min-width:max-content\}/);
   assert.match(styles, /\.lykos-sporteasy-sync \.estaff-notify-button\{width:100%;min-width:0\}/);
   assert.match(page, /notifications\.css\?v=20260920-single-control/);
-  assert.match(page, /notifications\.js\?v=20260923-company-loop-fix-v1/);
   assert.doesNotMatch(client, /fab-mysterio|chatgpt[.]site/);
   assert.match(serviceWorker, /showNotification/);
 });
@@ -245,6 +246,7 @@ test("l’interface eStaff utilise une session Cloudflare unique", async () => {
   const bundle = await readFile(new URL("estaff/assets/estaff.js", root), "utf8");
   const readableSource = await readFile(new URL("estaff-src/Supervision.tsx", root), "utf8");
   const page = await readFile(new URL("estaff/index.html", root), "utf8");
+  const publicHome = await readFile(new URL("estaff/assets/team-home.js", root), "utf8");
   const cloudflareApi = /https:\/\/lykos-estaff-service\.lykosfutsalclub\.workers\.dev\/api\/estaff/g;
   assert.match(supervision, /const API = "https:\/\/lykos-estaff-service\.lykosfutsalclub\.workers\.dev\/api\/estaff"/);
   assert.equal(bundle.match(cloudflareApi)?.length, 2);
@@ -259,8 +261,9 @@ test("l’interface eStaff utilise une session Cloudflare unique", async () => {
   assert.doesNotMatch(supervision, /CADENCE_API|cadenceToken|connectCadence|loadCadenceReport|cadenceState/);
   assert.doesNotMatch(`${page}\n${supervision}\n${bundle}\n${readableSource}`, /fab-mysterio|chatgpt[.]site/);
   assert.match(page, /connect-src 'self' https:\/\/lykos-estaff-service\.lykosfutsalclub\.workers\.dev;/);
-  assert.match(page, /esupport-report\.js\?v=20261009-rulebook-337/);
-  assert.match(page, /estaff\.js\?v=20260921-active43/);
+  assert.doesNotMatch(page, /esupport-report\.js|estaff\.js/);
+  assert.match(publicHome, /esupport-report\.js\?v=20261009-rulebook-337/);
+  assert.match(publicHome, /loadPrivateScripts/);
   assert.match(page, /esupport-report\.css\?v=20260920-hidden-state/);
   const reportStyles = await readFile(new URL("estaff/assets/esupport-report.css", root), "utf8");
   assert.match(reportStyles, /#estaff-root#estaff-root \[hidden\]\{display:none!important\}/);

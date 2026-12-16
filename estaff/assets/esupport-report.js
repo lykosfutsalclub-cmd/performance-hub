@@ -938,22 +938,6 @@
 
   new MutationObserver(() => {
     if (document.body.classList.contains("lykos-team-home-active")) return;
-    const loginGraceElapsed = sessionEstablishedAt > 0 && Date.now() - sessionEstablishedAt > 5000;
-    if (sessionToken && !loginGraceElapsed) return;
-    if (sessionToken && loginGraceElapsed && document.body.textContent.includes("Code d’accès")) {
-      sessionGeneration += 1;
-      sessionToken = "";
-      sessionEstablishedAt = 0;
-      window.dispatchEvent(new CustomEvent("lykos:estaff-cloud-session", {detail:{token:""}}));
-      latestReport = null;
-      latestReturns = [];
-      latestTickets = [];
-      latestStateUpdatedAt = "";
-      latestCapabilities = {};
-      latestAgentStates = [];
-      latestOperations = {};
-      shareTeamState();
-    }
     scheduleReadOnlyMode();
   }).observe(document.documentElement, {childList:true, subtree:true});
 })();

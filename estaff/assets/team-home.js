@@ -1,5 +1,9 @@
 (() => {
   const PERFORMANCE_HUB_HOME = "/performance-hub/";
+  const PRIVATE_SCRIPTS = [
+    "./assets/esupport-report.js?v=20261009-rulebook-337",
+    "./assets/notifications.js?v=20260923-company-loop-fix-v1",
+  ];
   "use strict";
 
   const SERVICES = {
@@ -200,7 +204,18 @@
   function missionDialog(){if(!openMissionId)return"";const mission=groupedMissions().find(item=>item.id===openMissionId);if(!mission)return"";const presentation=missionPresentation(mission),lead=PEOPLE.find(person=>normalize(person.name)===normalize(mission.latest?.agent))||PEOPLE[0];return`<div class="company-dialog-backdrop" data-close-dialog><section class="company-mission-detail service-${serviceKeyFromEntry(mission.latest)}" role="dialog" aria-modal="true" aria-labelledby="mission-title" data-dialog-panel><button type="button" class="profile-close" data-close-dialog aria-label="Fermer la mission">×</button><header><div class="mission-detail-heading"><span class="company-eyebrow">Fiche mission</span>${stateBadge(mission.status)}</div><h2 id="mission-title">${escapeHtml(presentation.title)}</h2><div class="mission-agent-answer"><img src="${lead.portrait}" alt="Portrait corporate de ${escapeHtml(lead.name)}"><div><strong>${escapeHtml(lead.name)} · ${escapeHtml(lead.role)}</strong><blockquote>« ${escapeHtml(presentation.summary)} »</blockquote><small>Mis à jour par ${escapeHtml(lead.name)} le ${escapeHtml(formatDate(mission.latest.occurredAt))} · ${escapeHtml(SERVICES[lead.service].label)}</small></div></div></header><dl class="mission-facts"><div><dt>Responsable et contributions</dt><dd>${mission.contributors.map(name=>`<button type="button" class="agent-name-link" data-open-agent="${escapeHtml(name)}">${escapeHtml(name)}</button>`).join(" · ")||"Non attribué"}</dd></div><div><dt>Début enregistré</dt><dd>${formatDate(mission.first.occurredAt)}</dd></div><div><dt>Dernière étape</dt><dd>${formatDate(mission.latest.occurredAt)}</dd></div><div><dt>Niveau de confiance</dt><dd>${mission.latest?.confidence?escapeHtml(mission.latest.confidence):"Non renseigné · aucune certitude inventée"}</dd></div></dl><section class="mission-timeline"><span class="profile-section-label">Prises de parole et demande d’origine</span>${mission.entries.map(entry=>{const agentName=displayAgentName(entry.agent),person=PEOPLE.find(item=>normalize(item.name)===normalize(agentName))||PEOPLE[0],message=humanizeText(entry.title||entry.summary||missionStatus(entry).label);return`<article><time>${formatDate(entry.occurredAt,{short:true})}</time><img src="${person.portrait}" alt="Portrait de ${escapeHtml(agentName)}"><div><button type="button" class="agent-name-link" data-open-agent="${escapeHtml(agentName)}">${escapeHtml(agentName)}</button><p>« ${escapeHtml(message)} »</p><small>${escapeHtml(person.role)} · ${escapeHtml(SERVICES[person.service].label)}</small></div></article>`;}).join("")}</section><footer><button type="button" data-close-dialog>Fermer</button><button type="button" data-ticket data-agent="${escapeHtml(lead.name)}" data-followup="${escapeHtml(presentation.title)}">Demander une suite à ${escapeHtml(lead.name)}</button><button type="button" class="company-primary" data-open-agent="${escapeHtml(lead.name)}">Voir la fiche de ${escapeHtml(lead.name)}</button></footer></section></div>`;}
   function ticketDialog(){if(!ticketComposerOpen)return"";const suggested=PEOPLE.find(person=>person.name===ticketDraft.suggestedAgent);return`<div class="company-dialog-backdrop" data-close-ticket><section class="company-ticket-dialog company-mission-composer" role="dialog" aria-modal="true" aria-labelledby="ticket-title" data-dialog-panel><button type="button" class="profile-close" data-close-ticket aria-label="Fermer la demande">×</button><header><div class="composer-oscar"><img src="./assets/portraits/team/oscar.jpg" alt="Portrait corporate d’Oscar"><div><span class="company-eyebrow">Oscar · Direction générale</span><h2 id="ticket-title">Confiez-moi une mission</h2><p>« Décrivez votre besoin. Je le qualifie, je confirme la bonne personne et je vous restitue un résultat traçable. »</p></div></div>${suggested?`<div class="composer-agent"><img src="${suggested.portrait}" alt="Portrait de ${escapeHtml(suggested.name)}"><span>Intervention proposée<br><strong>${escapeHtml(suggested.name)} · ${escapeHtml(suggested.role)}</strong></span></div>`:""}</header><form data-ticket-form><div class="composer-grid"><label><span>Type de demande</span><select name="requestType">${["Analyser","Vérifier","Préparer","Produire","Corriger","Surveiller"].map(value=>`<option value="${value}" ${ticketDraft.requestType===value?"selected":""}>${value}</option>`).join("")}</select></label><label><span>Personne proposée</span><select name="suggestedAgent"><option value="">Oscar choisit avec l’équipe</option>${PEOPLE.filter(person=>person.name!=="Oscar").map(person=>`<option value="${escapeHtml(person.name)}" ${ticketDraft.suggestedAgent===person.name?"selected":""}>${escapeHtml(person.name)} · ${escapeHtml(person.role)}</option>`).join("")}</select></label></div><label><span>Mission à confier</span><input name="title" value="${escapeHtml(ticketDraft.title)}" maxlength="120" minlength="3" required placeholder="Ex. Vérifier le suivi des équipements"></label><label><span>Contexte et informations utiles</span><textarea name="detail" maxlength="3000" required placeholder="Les faits, sources, dates ou contraintes à connaître…">${escapeHtml(ticketDraft.detail)}</textarea></label><label><span>Résultat attendu</span><textarea name="expected" maxlength="800" required>${escapeHtml(ticketDraft.expected)}</textarea></label><div class="composer-grid"><label><span>Priorité</span><select name="priority">${["normale","haute","faible"].map(value=>`<option value="${value}" ${ticketDraft.priority===value?"selected":""}>${value[0].toUpperCase()+value.slice(1)}</option>`).join("")}</select></label><div class="composer-rule"><strong>Ce qui se passe ensuite</strong><span>Oscar contrôle le cadre, confirme ou réoriente l’attribution, puis l’état réel apparaît dans le centre d’actions.</span></div></div>${ticketError?`<p class="ticket-error" role="alert">${escapeHtml(ticketError)}</p>`:""}<footer><button type="button" data-close-ticket>Annuler</button><button type="submit" class="company-primary" ${ticketSubmitting?"disabled":""}>${ticketSubmitting?"Transmission…":"Confier la mission à Oscar"}</button></footer></form></section></div>`;}
 
-  function rootMain(){return document.querySelector("#estaff-root > main");}
+  function rootMain(){
+    const root=document.getElementById("estaff-root");
+    if(!root)return null;
+    let main=root.querySelector(":scope > main");
+    if(!main){
+      main=document.createElement("main");
+      main.className="estaff-public-shell";
+      main.setAttribute("aria-label","eStaff du Lykos FC");
+      root.replaceChildren(main);
+    }
+    return main;
+  }
   function render(){
     renderQueued=false;
     if(!authenticated)return;
@@ -226,7 +241,7 @@
   function showExisting(){homeActive=false;document.body.classList.remove("lykos-team-home-active");document.body.classList.add("lykos-oscar-supervision");ensureReturnButton();}
   function prepareLegacyHeaderHomeLink(){const brand=document.querySelector("#estaff-root > main > header > :first-child");if(!brand||brand.closest("a"))return;brand.dataset.hubHome="";brand.setAttribute("role","link");brand.setAttribute("tabindex","0");brand.setAttribute("aria-label","Retour à l’accueil du Performance Hub");brand.setAttribute("title","Retour à l’accueil du Performance Hub");}
   function findRosterButton(name){return[...document.querySelectorAll("button[aria-pressed]")].find(button=>normalize(button.querySelector("strong")?.textContent||button.textContent).startsWith(normalize(name)));}
-  function openLegacyPerson(name){if(name!=="Oscar"){openAgent(name);openAgentTab="activity";return;}openAgentName="";openMissionId="";showExisting();requestAnimationFrame(()=>{findRosterButton("Oscar")?.click();setTimeout(()=>document.querySelector("textarea")?.focus(),180);window.scrollTo({top:0,behavior:"smooth"});});}
+  function openLegacyPerson(name){openAgent(name);openAgentTab="activity";scheduleRender();}
   function focusOpenDialog(){requestAnimationFrame(()=>document.querySelector("[data-dialog-panel] .profile-close")?.focus());}
   function openAgent(name){openMissionId="";openAgentName=displayAgentName(name);openAgentTab="overview";scheduleRender();focusOpenDialog();}
   function closeDialogs(){openAgentName="";openMissionId="";ticketComposerOpen=false;ticketSubmitting=false;ticketError="";ticketDraft=emptyMissionDraft();scheduleRender();}
@@ -246,16 +261,40 @@
     const missionTab=event.target.closest?.("[data-mission-filter]");if(missionTab){missionFilter=missionTab.dataset.missionFilter;scheduleRender();}
     const feed=event.target.closest?.("[data-open-feed]");if(feed){if(feed.dataset.openFeed==="Oscar")openLegacyPerson("Oscar");else{openAgentTab="activity";scheduleRender();}}
     const feedback=event.target.closest?.("[data-feedback]");if(feedback&&!sessionToken){window.LYKOS_HUB_ACCESS?.requestAccess?.().then(()=>feedback.click()).catch(()=>{});return;}if(feedback&&sessionToken){feedback.disabled=true;fetch("https://lykos-estaff-service.lykosfutsalclub.workers.dev/api/estaff/feedback/record",{method:"POST",credentials:"omit",cache:"no-store",headers:{Authorization:`Bearer ${sessionToken}`,"Content-Type":"application/json"},body:JSON.stringify({agent:feedback.dataset.feedbackAgent,value:feedback.dataset.feedback})}).then(async response=>{if(!response.ok)throw new Error("feedback");const payload=await response.json();teamState.feedback=[payload.feedback,...teamState.feedback];scheduleRender();}).catch(()=>{feedback.disabled=false;feedback.textContent="Réessayer";});return;}
-    if(event.target.closest?.("[data-logout]")){window.dispatchEvent(new CustomEvent("lykos:estaff-cloud-session",{detail:{token:""}}));const button=[...document.querySelectorAll("button")].find(node=>{const label=normalize(node.textContent);return!node.closest("#lykos-team-home")&&label.includes("fermer")&&label.includes("acces");});button?.click();}
+    if(event.target.closest?.("[data-logout]")){window.LYKOS_HUB_ACCESS?.logout?.();window.dispatchEvent(new CustomEvent("lykos:estaff-cloud-session",{detail:{token:""}}));}
   });
   document.addEventListener("submit",event=>{if(!event.target.matches?.("[data-ticket-form]"))return;event.preventDefault();if(!sessionToken||ticketSubmitting)return;const form=new FormData(event.target);ticketDraft={title:String(form.get("title")||"").trim(),detail:String(form.get("detail")||"").trim(),priority:String(form.get("priority")||"normale"),requestType:String(form.get("requestType")||"Analyser"),suggestedAgent:String(form.get("suggestedAgent")||""),expected:String(form.get("expected")||"").trim()};ticketSubmitting=true;ticketError="";scheduleRender();fetch("https://lykos-estaff-service.lykosfutsalclub.workers.dev/api/estaff/tickets/record",{method:"POST",credentials:"omit",cache:"no-store",headers:{Authorization:`Bearer ${sessionToken}`,"Content-Type":"application/json"},body:JSON.stringify({...ticketDraft,detail:`Type : ${ticketDraft.requestType}\nPersonne proposée : ${ticketDraft.suggestedAgent||"Oscar choisit avec l’équipe"}\nRésultat attendu : ${ticketDraft.expected}\n\nContexte :\n${ticketDraft.detail}`})}).then(async response=>{const payload=await response.json().catch(()=>({}));if(!response.ok)throw new Error(payload.message||"La demande n’a pas pu être conservée.");teamState.tickets=[{...payload.ticket,suggestedAgent:ticketDraft.suggestedAgent},...teamState.tickets];ticketComposerOpen=false;ticketSubmitting=false;ticketDraft=emptyMissionDraft();currentView="missions";scheduleRender();}).catch(error=>{ticketSubmitting=false;ticketError=error instanceof Error?error.message:"La demande n’a pas pu être conservée.";scheduleRender();});});
   document.addEventListener("input",event=>{if(!event.target.matches?.(".company-search input"))return;searchTerm=event.target.value;const cursor=event.target.selectionStart;scheduleRender();requestAnimationFrame(()=>{const input=document.querySelector(".company-search input");input?.focus();input?.setSelectionRange(cursor,cursor);});});
   document.addEventListener("change",event=>{if(event.target.matches?.("[data-filter-service]"))selectedService=event.target.value;else if(event.target.matches?.("[data-filter-status]"))selectedStatus=event.target.value;else if(event.target.matches?.("[data-sort]"))sortMode=event.target.value;else return;scheduleRender();});
   document.addEventListener("keydown",event=>{const homeLink=event.target.closest?.("[data-hub-home]");if(homeLink&&(event.key==="Enter"||event.key===" ")){event.preventDefault();window.location.assign(PERFORMANCE_HUB_HOME);return;}if(event.key==="Escape"&&(openAgentName||openMissionId||ticketComposerOpen))closeDialogs();});
   window.addEventListener("lykos:estaff-cloud-session",event=>{sessionToken=typeof event.detail?.token==="string"?event.detail.token:"";authenticated=true;homeActive=true;if(!sessionToken){teamState={returns:[],tickets:[],agentStates:[],automation:{agents:{}},workforce:{agents:[]},documents:[],feedback:[],operations:{},businessSources:{},report:null,updatedAt:""};}setTimeout(scheduleRender,0);});
+  let privateScriptsPromise=null;
+  function loadPrivateScripts(){
+    if(privateScriptsPromise)return privateScriptsPromise;
+    privateScriptsPromise=PRIVATE_SCRIPTS.reduce((chain,src)=>chain.then(()=>new Promise((resolve,reject)=>{
+      if(document.querySelector(`script[src="${src}"]`)){resolve();return;}
+      const script=document.createElement("script");
+      script.src=src;
+      script.onload=resolve;
+      script.onerror=()=>reject(new Error(`Impossible de charger ${src}`));
+      document.head.append(script);
+    })),Promise.resolve());
+    return privateScriptsPromise;
+  }
+  function establishPrivateSession(detail){
+    const token=typeof detail?.token==="string"?detail.token:"";
+    if(!token)return;
+    sessionToken=token;
+    window.dispatchEvent(new CustomEvent("lykos:estaff-cloud-session",{detail:{token}}));
+    loadPrivateScripts().then(()=>window.dispatchEvent(new CustomEvent("lykos:estaff-cloud-session",{detail:{token}}))).catch(()=>{});
+  }
+  window.addEventListener("lykos:hub-session",event=>establishPrivateSession(event.detail));
   window.addEventListener("lykos:estaff-team-state",event=>{teamState={returns:Array.isArray(event.detail?.returns)?event.detail.returns:[],tickets:Array.isArray(event.detail?.tickets)?event.detail.tickets:[],agentStates:Array.isArray(event.detail?.agentStates)?event.detail.agentStates:[],automation:event.detail?.automation&&typeof event.detail.automation==="object"?event.detail.automation:{agents:{}},workforce:event.detail?.workforce&&typeof event.detail.workforce==="object"?event.detail.workforce:{agents:[]},documents:Array.isArray(event.detail?.documents)?event.detail.documents:[],feedback:Array.isArray(event.detail?.feedback)?event.detail.feedback:[],operations:event.detail?.operations&&typeof event.detail.operations==="object"?event.detail.operations:{},businessSources:event.detail?.businessSources&&typeof event.detail.businessSources==="object"?event.detail.businessSources:{},report:event.detail?.report&&typeof event.detail.report==="object"?event.detail.report:null,updatedAt:event.detail?.updatedAt||""};scheduleRender();});
   const rootObserver=new MutationObserver(()=>{prepareLegacyHeaderHomeLink();if(authenticated&&!document.getElementById("lykos-team-home"))scheduleRender();});
   rootObserver.observe(document.getElementById("estaff-root"),{childList:true,subtree:true});
   prepareLegacyHeaderHomeLink();
+  rootMain();
+  const existingSession=window.LYKOS_HUB_ACCESS?.getSession?.();
+  if(existingSession?.token)establishPrivateSession(existingSession);
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",scheduleRender,{once:true});else scheduleRender();
 })();

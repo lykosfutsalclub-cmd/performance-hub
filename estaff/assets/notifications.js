@@ -71,7 +71,7 @@
       return;
     }
     if (!accessToken) {
-      alert("Ouvrez d’abord eStaff avec votre code, puis activez les notifications.");
+      alert("Autorisez d’abord l’action privée, puis activez les notifications.");
       return;
     }
     renderButton(button, "busy");

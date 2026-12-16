@@ -310,12 +310,39 @@ function averageGradesByPlayer(matches) {
   const grades = new Map();
   for (const match of matches) {
     for (const [playerId, detail] of Object.entries(match.playerDetails ?? {})) {
-      if (!Number.isFinite(detail.grade)) continue;
+      const { grade, selfGrade } = detail;
+      const metronGrade = selfGrade === undefined ? grade
+        : Number.isFinite(grade) ? (grade + selfGrade) / 2 : selfGrade;
+      if (!Number.isFinite(metronGrade)) continue;
       if (!grades.has(playerId)) grades.set(playerId, []);
-      grades.get(playerId).push(detail.grade);
+      grades.get(playerId).push(metronGrade);
     }
   }
   return new Map([...grades.entries()].map(([playerId, values]) => [playerId, sum(values) / values.length]));
+}
+
+function attachSelfEvaluations(matches, evaluations) {
+  const matchesById = new Map(matches.map((match) => [match.eventId, match]));
+  for (const { eventId, playerId, grade } of evaluations) {
+    const match = matchesById.get(String(eventId));
+    const player = match && Object.hasOwn(match.playerDetails, String(playerId))
+      ? match.playerDetails[String(playerId)] : null;
+    if (!player || !Number.isInteger(grade) || grade < 0 || grade > 10 || player.selfGrade !== undefined) {
+      throw new Error("Autoévaluation invalide, en double ou sans participation confirmée.");
+    }
+    player.selfGrade = grade;
+  }
+}
+
+function metronGradesForPeriod(matches, players) {
+  const selfRatedPlayers = new Set(matches.flatMap((match) => Object.entries(match.playerDetails)
+    .filter(([, detail]) => detail.selfGrade !== undefined)
+    .map(([playerId]) => playerId)));
+  const combined = selfRatedPlayers.size ? averageGradesByPlayer(matches) : new Map();
+  return new Map(players.map(({ playerId, analytics }) => [
+    playerId,
+    selfRatedPlayers.has(playerId) ? combined.get(playerId) : analytics.primary.averageRating,
+  ]));
 }
 
 function calculatePlayerPrimes({ matches, players, positionsById, careerMatchesByPlayer }) {
@@ -936,6 +963,7 @@ export function buildPlayerSecondaryRepository({
   playerEssentialsRepository = { players: [] },
   verifiedPlayedCancelledMatches = { matches: [], excludedCalendarAwardYears: [] },
   officialPlayerAwards = { awards: [] },
+  selfEvaluations = [],
   config: suppliedConfig = {},
   generatedAt = new Date().toISOString(),
 }) {
@@ -957,6 +985,7 @@ export function buildPlayerSecondaryRepository({
       return normalizeMatch(recovered ? { ...match, playerStatistics: recovered.playerStatistics } : match);
     })
     .sort((left, right) => String(left.date).localeCompare(String(right.date)));
+  attachSelfEvaluations(normalizedMatches, selfEvaluations);
   const calendarYearAwards = buildOfficialPlayerAwards({
     officialPlayerAwards,
     playersById,
@@ -1006,10 +1035,7 @@ export function buildPlayerSecondaryRepository({
       players,
       positionsById,
       careerMatchesByPlayer,
-      averageRatingsByPlayer: new Map(playerPeriods.map(({ playerId, analytics }) => [
-        playerId,
-        analytics.primary.averageRating,
-      ])),
+      averageRatingsByPlayer: metronGradesForPeriod(periodMatches, playerPeriods),
       manOfTheMatchByPlayer: new Map(playerPeriods.map(({ playerId, analytics }) => {
         return [playerId, {
           total: analytics.primary.manOfTheMatch,
@@ -1074,10 +1100,7 @@ export function buildPlayerSecondaryRepository({
       }),
     }));
     addRankings(playerPeriods, annualRankingConfig);
-    const averageRatingsByPlayer = new Map(playerPeriods.map(({ playerId, analytics }) => [
-      playerId,
-      analytics.primary.averageRating,
-    ]));
+    const averageRatingsByPlayer = metronGradesForPeriod(periodMatches, playerPeriods);
     const manOfTheMatchByPlayer = new Map(playerPeriods.map(({ playerId, analytics }) => [
       playerId,
       { total: analytics.primary.manOfTheMatch, matches: analytics.primary.matches },

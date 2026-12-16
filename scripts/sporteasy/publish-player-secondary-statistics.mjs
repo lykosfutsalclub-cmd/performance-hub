@@ -85,7 +85,9 @@ const payload = {
   formulaVersion: repository.metadata.formulaVersion,
   ratingSystem: repository.metadata.ratingSystem,
   calendarYearAwards: repository.calendarYearAwards,
-  primeByPlayer: repository.primeByPlayer,
+  primeByPlayer: Object.fromEntries(Object.entries(repository.primeByPlayer ?? {}).map(
+    ([id, { month, year, monthNumber, matches, rating }]) => [id, { month, year, monthNumber, matches, rating }],
+  )),
   periods: Object.fromEntries(Object.entries(repository.periods).map(([periodKey, period]) => [
     periodKey,
     {

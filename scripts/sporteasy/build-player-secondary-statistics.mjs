@@ -12,13 +12,17 @@ async function readPrivate(name) {
 }
 
 try {
-  const [matchRepository, statisticsRepository, playersRepository, playerEssentialsRepository, verifiedPlayedCancelledMatches, officialPlayerAwards] = await Promise.all([
+  const [matchRepository, statisticsRepository, playersRepository, playerEssentialsRepository, verifiedPlayedCancelledMatches, officialPlayerAwards, selfEvaluations] = await Promise.all([
     readPrivate("match-repository.json"),
     readPrivate("statistics-repository.json"),
     readPrivate("players-repository.json"),
     readPrivate("current-player-essentials.json"),
     readPrivate("verified-played-cancelled-matches.json"),
     readPrivate("official-player-awards.json"),
+    readPrivate("self-evaluations.json").catch((error) => {
+      if (error.code === "ENOENT") return [];
+      throw error;
+    }),
   ]);
   const repository = buildPlayerSecondaryRepository({
     matchRepository,
@@ -27,6 +31,7 @@ try {
     playerEssentialsRepository,
     verifiedPlayedCancelledMatches,
     officialPlayerAwards,
+    selfEvaluations,
   });
   if (repository.metadata.validationStatus !== "valid") {
     throw new Error(`${repository.metadata.errorCount} incohérence(s) bloquante(s) détectée(s).`);

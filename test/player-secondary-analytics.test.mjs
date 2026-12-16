@@ -79,7 +79,7 @@ test("le palmarès reprend uniquement les récompenses officielles communiquées
   assert.equal(built.calendarYearAwards.years.some(({ year }) => year === 2026), false);
 });
 
-function repository({ matches = [], primary = playerMetrics({ matches: 0, goals: 0, assists: 0 }), players, officialPlayerAwards = { awards: [] } } = {}) {
+function repository({ matches = [], primary = playerMetrics({ matches: 0, goals: 0, assists: 0 }), players, officialPlayerAwards = { awards: [] }, selfEvaluations = [] } = {}) {
   const roster = players ?? [{ sporteasyId: PLAYER_ID, displayName: "Joueur Test", isCurrent: true }];
   const period = {
     seasonIds: ["season-1"],
@@ -90,9 +90,35 @@ function repository({ matches = [], primary = playerMetrics({ matches: 0, goals:
     statisticsRepository: { periods: { current: period, previous: period, allTime: period } },
     playersRepository: { players: roster },
     officialPlayerAwards,
+    selfEvaluations,
     generatedAt: "2026-08-27T00:00:00.000Z",
   });
 }
+
+test("les notes PH et SportEasy pèsent autant dans une rencontre, avec une seule note par match", () => {
+  const built = repository({
+    matches: [
+      match({ id: 1, grades: { "1": 4 } }),
+      match({ id: 2 }),
+      match({ id: 3, grades: { "1": 8 } }),
+    ],
+    selfEvaluations: [
+      { eventId: "1", playerId: "1", grade: 10 },
+      { eventId: "2", playerId: "1", grade: 6 },
+    ],
+  });
+  const player = built.periods.current.players["1"];
+  assert.equal(player.primary.averageRating, 6);
+  assert.equal(player.performanceTrace.averageMatchRating, 7);
+  assert.equal(built.calendarYears["2026"].players["1"].primary.averageRating, 6);
+});
+
+test("le calcul rejette une autoévaluation en double ou sans participation", () => {
+  const matches = [match({ id: 1 })];
+  const note = { eventId: "1", playerId: "1", grade: 8 };
+  assert.throws(() => repository({ matches, selfEvaluations: [note, note] }), /Autoévaluation invalide/);
+  assert.throws(() => repository({ matches, selfEvaluations: [{ ...note, playerId: "2" }] }), /Autoévaluation invalide/);
+});
 
 test("les matchs renseignés puis marqués annulés sont réintégrés après vérification", () => {
   const corrected = match({ id: 6, year: 2022, participants: ["1", "2"], goals: { 1: 2, 2: 6 }, assists: { 1: 4, 2: 3 }, manOfMatch: { 2: true } });

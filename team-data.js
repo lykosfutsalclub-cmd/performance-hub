@@ -1,19 +1,19 @@
 window.LYKOS_TEAM_STATS = {
-  "generatedAt": "2026-12-14T09:09:18.876Z",
+  "generatedAt": "2026-12-16T03:10:12.811Z",
   "periods": {
     "current": {
-      "matchesPlayed": 17,
-      "wins": 11,
+      "matchesPlayed": 18,
+      "wins": 12,
       "draws": 0,
       "losses": 6,
-      "goalsFor": 292,
-      "goalsAgainst": 140,
-      "goalsForPerMatch": 17.18,
-      "goalsAgainstPerMatch": 8.24,
-      "winRate": 64.7,
-      "goalDifference": 152,
-      "averageGoalDifference": 8.94,
-      "recentFormScore": 60,
+      "goalsFor": 313,
+      "goalsAgainst": 153,
+      "goalsForPerMatch": 17.39,
+      "goalsAgainstPerMatch": 8.5,
+      "winRate": 66.7,
+      "goalDifference": 160,
+      "averageGoalDifference": 8.89,
+      "recentFormScore": 70,
       "scoreDistribution": [
         {
           "difference": -5,
@@ -178,8 +178,17 @@ window.LYKOS_TEAM_STATS = {
         },
         {
           "difference": 8,
-          "matches": 0,
-          "fixtures": []
+          "matches": 1,
+          "fixtures": [
+            {
+              "eventId": "match-2026-12-14-fc-lancon",
+              "date": "2026-12-14",
+              "opponent": "FC Lançon",
+              "scoreFor": 21,
+              "scoreAgainst": 13,
+              "difference": 8
+            }
+          ]
         },
         {
           "difference": 9,
@@ -363,13 +372,13 @@ window.LYKOS_TEAM_STATS = {
       ],
       "recentResults": [
         "victory",
-        "defeat",
-        "victory",
-        "victory",
-        "victory",
-        "victory",
         "victory",
         "defeat",
+        "victory",
+        "victory",
+        "victory",
+        "victory",
+        "victory",
         "defeat",
         "defeat"
       ],
@@ -396,7 +405,7 @@ window.LYKOS_TEAM_STATS = {
         }
       },
       "form": {
-        "value": 56.5,
+        "value": 64.7,
         "label": "POSITIVE",
         "matchCount": 10,
         "eventRatingCoverage": 100,
@@ -1070,18 +1079,18 @@ window.LYKOS_TEAM_STATS = {
       }
     },
     "alltime": {
-      "matchesPlayed": 171,
-      "wins": 83,
+      "matchesPlayed": 172,
+      "wins": 84,
       "draws": 7,
       "losses": 81,
-      "goalsFor": 2021,
-      "goalsAgainst": 1719,
-      "goalsForPerMatch": 11.82,
-      "goalsAgainstPerMatch": 10.05,
-      "winRate": 48.5,
-      "goalDifference": 302,
-      "averageGoalDifference": 1.77,
-      "recentFormScore": 60,
+      "goalsFor": 2042,
+      "goalsAgainst": 1732,
+      "goalsForPerMatch": 11.87,
+      "goalsAgainstPerMatch": 10.07,
+      "winRate": 48.8,
+      "goalDifference": 310,
+      "averageGoalDifference": 1.8,
+      "recentFormScore": 70,
       "scoreDistribution": [
         {
           "difference": -14,
@@ -2321,8 +2330,16 @@ window.LYKOS_TEAM_STATS = {
         },
         {
           "difference": 8,
-          "matches": 5,
+          "matches": 6,
           "fixtures": [
+            {
+              "eventId": "match-2026-12-14-fc-lancon",
+              "date": "2026-12-14",
+              "opponent": "FC Lançon",
+              "scoreFor": 21,
+              "scoreAgainst": 13,
+              "difference": 8
+            },
             {
               "eventId": "match-2026-03-16-saba-foot-5",
               "date": "2026-03-16",
@@ -2736,13 +2753,13 @@ window.LYKOS_TEAM_STATS = {
       ],
       "recentResults": [
         "victory",
-        "defeat",
-        "victory",
-        "victory",
-        "victory",
-        "victory",
         "victory",
         "defeat",
+        "victory",
+        "victory",
+        "victory",
+        "victory",
+        "victory",
         "defeat",
         "defeat"
       ],
@@ -2769,7 +2786,7 @@ window.LYKOS_TEAM_STATS = {
         }
       },
       "form": {
-        "value": 56.5,
+        "value": 64.7,
         "label": "POSITIVE",
         "matchCount": 10,
         "eventRatingCoverage": 100,
@@ -2782,7 +2799,7 @@ window.LYKOS_TEAM_STATS = {
       "id": "saison-2026-2027",
       "label": "2026-2027",
       "current": true,
-      "matchCount": 17,
+      "matchCount": 18,
       "series": [
         {
           "eventId": "match-2026-09-02-fc-lancon",
@@ -3242,10 +3259,37 @@ window.LYKOS_TEAM_STATS = {
             "importance": 1,
             "availableWeight": 1
           }
+        },
+        {
+          "eventId": "match-2026-12-14-fc-lancon",
+          "index": 18,
+          "date": "2026-12-14",
+          "opponent": "FC Lançon",
+          "score": "21–13",
+          "winRate": 66.7,
+          "goalsForPerMatch": 17.39,
+          "goalsAgainstPerMatch": 8.5,
+          "goalDifferencePerMatch": 8.89,
+          "teamForm": 90.9,
+          "formTrace": {
+            "value": 90.9,
+            "playerGradeAverage": null,
+            "playerGradeCount": 0,
+            "eventRatingAverage": 5,
+            "eventRatingVoteCount": 1,
+            "contextualResult": 93.7,
+            "opponentDifficulty": {
+              "value": 33.3,
+              "sampleSize": 3,
+              "policy": "previous-head-to-head"
+            },
+            "importance": 1.25,
+            "availableWeight": 0.55
+          }
         }
       ],
       "form": {
-        "value": 56.5,
+        "value": 64.7,
         "label": "POSITIVE",
         "matchCount": 10,
         "eventRatingCoverage": 100,

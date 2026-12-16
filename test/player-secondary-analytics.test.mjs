@@ -104,7 +104,7 @@ test("les notes PH et SportEasy pèsent autant dans une rencontre, avec une seul
     ],
     selfEvaluations: [
       { eventId: "1", playerId: "1", grade: 10 },
-      { eventId: "2", playerId: "1", grade: 6 },
+      { date: "2026-01-02", opponent: "Adversaire 2", playerId: "1", grade: 6 },
     ],
   });
   const player = built.periods.current.players["1"];

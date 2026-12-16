@@ -323,8 +323,11 @@ function averageGradesByPlayer(matches) {
 
 function attachSelfEvaluations(matches, evaluations) {
   const matchesById = new Map(matches.map((match) => [match.eventId, match]));
-  for (const { eventId, playerId, grade } of evaluations) {
-    const match = matchesById.get(String(eventId));
+  for (const { eventId, date, opponent, playerId, grade } of evaluations) {
+    const candidates = eventId === undefined
+      ? matches.filter((match) => match.day === date && normalizedText(match.opponent.name) === normalizedText(opponent))
+      : [matchesById.get(String(eventId))];
+    const match = candidates.length === 1 ? candidates[0] : null;
     const player = match && Object.hasOwn(match.playerDetails, String(playerId))
       ? match.playerDetails[String(playerId)] : null;
     if (!player || !Number.isInteger(grade) || grade < 0 || grade > 10 || player.selfGrade !== undefined) {

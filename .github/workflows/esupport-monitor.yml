@@ -358,6 +358,7 @@ jobs:
         env:
           ESTAFF_SKIP_METRON_DOCS: "1"
         run: |
+          node scripts/estaff/fetch-self-evaluations.mjs
           node scripts/sporteasy/build-statistics-repository.mjs
           node scripts/sporteasy/build-match-repository.mjs
           node scripts/sporteasy/build-player-secondary-statistics.mjs

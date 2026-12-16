@@ -1,19 +1,19 @@
 window.LYKOS_TEAM_STATS = {
-  "generatedAt": "2026-12-16T14:53:04.250Z",
+  "generatedAt": "2026-12-16T21:18:02.276Z",
   "periods": {
     "current": {
-      "matchesPlayed": 18,
-      "wins": 12,
+      "matchesPlayed": 19,
+      "wins": 13,
       "draws": 0,
       "losses": 6,
-      "goalsFor": 313,
-      "goalsAgainst": 153,
-      "goalsForPerMatch": 17.39,
-      "goalsAgainstPerMatch": 8.5,
-      "winRate": 66.7,
-      "goalDifference": 160,
-      "averageGoalDifference": 8.89,
-      "recentFormScore": 70,
+      "goalsFor": 326,
+      "goalsAgainst": 160,
+      "goalsForPerMatch": 17.16,
+      "goalsAgainstPerMatch": 8.42,
+      "winRate": 68.4,
+      "goalDifference": 166,
+      "averageGoalDifference": 8.74,
+      "recentFormScore": 80,
       "scoreDistribution": [
         {
           "difference": -5,
@@ -168,8 +168,17 @@ window.LYKOS_TEAM_STATS = {
         },
         {
           "difference": 6,
-          "matches": 0,
-          "fixtures": []
+          "matches": 1,
+          "fixtures": [
+            {
+              "eventId": "match-2026-12-16-five-canourgues",
+              "date": "2026-12-16",
+              "opponent": "Five Canourgues",
+              "scoreFor": 13,
+              "scoreAgainst": 7,
+              "difference": 6
+            }
+          ]
         },
         {
           "difference": 7,
@@ -373,13 +382,13 @@ window.LYKOS_TEAM_STATS = {
       "recentResults": [
         "victory",
         "victory",
-        "defeat",
-        "victory",
-        "victory",
-        "victory",
-        "victory",
         "victory",
         "defeat",
+        "victory",
+        "victory",
+        "victory",
+        "victory",
+        "victory",
         "defeat"
       ],
       "streaks": {
@@ -405,10 +414,10 @@ window.LYKOS_TEAM_STATS = {
         }
       },
       "form": {
-        "value": 64.4,
-        "label": "POSITIVE",
+        "value": 72.8,
+        "label": "BONNE",
         "matchCount": 10,
-        "eventRatingCoverage": 100,
+        "eventRatingCoverage": 90,
         "gradeCoverage": 70
       }
     },
@@ -1079,18 +1088,18 @@ window.LYKOS_TEAM_STATS = {
       }
     },
     "alltime": {
-      "matchesPlayed": 172,
-      "wins": 84,
+      "matchesPlayed": 173,
+      "wins": 85,
       "draws": 7,
       "losses": 81,
-      "goalsFor": 2042,
-      "goalsAgainst": 1732,
-      "goalsForPerMatch": 11.87,
-      "goalsAgainstPerMatch": 10.07,
-      "winRate": 48.8,
-      "goalDifference": 310,
-      "averageGoalDifference": 1.8,
-      "recentFormScore": 70,
+      "goalsFor": 2055,
+      "goalsAgainst": 1739,
+      "goalsForPerMatch": 11.88,
+      "goalsAgainstPerMatch": 10.05,
+      "winRate": 49.1,
+      "goalDifference": 316,
+      "averageGoalDifference": 1.83,
+      "recentFormScore": 80,
       "scoreDistribution": [
         {
           "difference": -14,
@@ -2238,8 +2247,16 @@ window.LYKOS_TEAM_STATS = {
         },
         {
           "difference": 6,
-          "matches": 4,
+          "matches": 5,
           "fixtures": [
+            {
+              "eventId": "match-2026-12-16-five-canourgues",
+              "date": "2026-12-16",
+              "opponent": "Five Canourgues",
+              "scoreFor": 13,
+              "scoreAgainst": 7,
+              "difference": 6
+            },
             {
               "eventId": "match-2026-04-14-first-stop",
               "date": "2026-04-14",
@@ -2754,13 +2771,13 @@ window.LYKOS_TEAM_STATS = {
       "recentResults": [
         "victory",
         "victory",
-        "defeat",
-        "victory",
-        "victory",
-        "victory",
-        "victory",
         "victory",
         "defeat",
+        "victory",
+        "victory",
+        "victory",
+        "victory",
+        "victory",
         "defeat"
       ],
       "streaks": {
@@ -2786,10 +2803,10 @@ window.LYKOS_TEAM_STATS = {
         }
       },
       "form": {
-        "value": 64.4,
-        "label": "POSITIVE",
+        "value": 72.8,
+        "label": "BONNE",
         "matchCount": 10,
-        "eventRatingCoverage": 100,
+        "eventRatingCoverage": 90,
         "gradeCoverage": 70
       }
     }
@@ -2799,7 +2816,7 @@ window.LYKOS_TEAM_STATS = {
       "id": "saison-2026-2027",
       "label": "2026-2027",
       "current": true,
-      "matchCount": 18,
+      "matchCount": 19,
       "series": [
         {
           "eventId": "match-2026-09-02-fc-lancon",
@@ -3286,13 +3303,40 @@ window.LYKOS_TEAM_STATS = {
             "importance": 1.25,
             "availableWeight": 1
           }
+        },
+        {
+          "eventId": "match-2026-12-16-five-canourgues",
+          "index": 19,
+          "date": "2026-12-16",
+          "opponent": "Five Canourgues",
+          "score": "13–7",
+          "winRate": 68.4,
+          "goalsForPerMatch": 17.16,
+          "goalsAgainstPerMatch": 8.42,
+          "goalDifferencePerMatch": 8.74,
+          "teamForm": 97.5,
+          "formTrace": {
+            "value": 97.5,
+            "playerGradeAverage": null,
+            "playerGradeCount": 0,
+            "eventRatingAverage": null,
+            "eventRatingVoteCount": null,
+            "contextualResult": 97.5,
+            "opponentDifficulty": {
+              "value": 50,
+              "sampleSize": 0,
+              "policy": "no-history-median"
+            },
+            "importance": 1,
+            "availableWeight": 0.4
+          }
         }
       ],
       "form": {
-        "value": 64.4,
-        "label": "POSITIVE",
+        "value": 72.8,
+        "label": "BONNE",
         "matchCount": 10,
-        "eventRatingCoverage": 100,
+        "eventRatingCoverage": 90,
         "gradeCoverage": 70
       }
     },
